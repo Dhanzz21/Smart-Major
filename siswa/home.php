@@ -151,12 +151,28 @@ if (isset($_POST['submit_diagnosa'])) {
         gap: 10px;
     }
 
-    /* CSS Grid yang Lebih Rapi untuk Input Nilai */
-    .form-grid {
+    /* CSS Grid Baru yang Lebih Spesifik */
+    .form-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+    }
+
+    .form-grid-2 {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        /* Kolom responsif */
-        gap: 25px;
+        gap: 20px;
+    }
+
+    /* Media Query untuk Desktop: Pastikan 3 kolom dan 2 kolom */
+    @media (min-width: 768px) {
+        .form-grid-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .form-grid-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
     }
 
     .form-group {
@@ -187,6 +203,16 @@ if (isset($_POST['submit_diagnosa'])) {
         background-color: #fff;
         box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
         outline: none;
+    }
+
+    .input-category-label {
+        font-size: 0.9rem;
+        color: #888;
+        font-weight: 600;
+        margin-bottom: 15px;
+        margin-top: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
     }
 
     /* Result Box Styling */
@@ -282,20 +308,26 @@ if (isset($_POST['submit_diagnosa'])) {
             <div class="form-section">
                 <h3 class="section-header"><i class="fas fa-book-open"></i> Nilai Rapor (Skala 0-100)</h3>
 
-                <div class="form-grid">
+                <!-- Kelompok 1: Mata Pelajaran Inti (3 Kolom) -->
+                <div class="input-category-label">Mata Pelajaran Inti</div>
+                <div class="form-grid-3" style="margin-bottom: 25px;">
                     <div class="form-group">
                         <label>Matematika</label>
                         <input type="number" name="nilai_mtk" min="0" max="100" required placeholder="Contoh: 85">
                     </div>
                     <div class="form-group">
-                        <label>IPA (Rata-rata Fisika/Bio/Kimia)</label>
+                        <label>IPA (Fis/Kim/Bio)</label>
                         <input type="number" name="nilai_ipa" min="0" max="100" required placeholder="Contoh: 80">
                     </div>
                     <div class="form-group">
-                        <label>IPS (Rata-rata Eko/Geo/Sos)</label>
+                        <label>IPS (Eko/Geo/Sos)</label>
                         <input type="number" name="nilai_ips" min="0" max="100" required placeholder="Contoh: 75">
                     </div>
-                    <!-- Pemisahan Input Bahasa -->
+                </div>
+
+                <!-- Kelompok 2: Bahasa (2 Kolom) -->
+                <div class="input-category-label">Kelompok Bahasa</div>
+                <div class="form-grid-2">
                     <div class="form-group">
                         <label>Bahasa Indonesia</label>
                         <input type="number" name="nilai_bind" min="0" max="100" required placeholder="Contoh: 90">
@@ -311,7 +343,7 @@ if (isset($_POST['submit_diagnosa'])) {
             <div class="form-section">
                 <h3 class="section-header"><i class="fas fa-user-astronaut"></i> Minat & Kepribadian</h3>
 
-                <div class="form-grid">
+                <div class="form-grid-2">
                     <div class="form-group">
                         <label>Minat Utama</label>
                         <select name="minat" required>
